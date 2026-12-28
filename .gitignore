@@ -1,0 +1,11 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Build output (add your firmware build dirs here)
+build/
+*.bin
+*.elf
