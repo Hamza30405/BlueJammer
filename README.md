@@ -14,36 +14,39 @@ An embedded-systems and wireless-communication graduation project
 BlueJammer-V2 is a dual-board embedded research platform built around the ESP32-WROOM-32U and Ai-Thinker BW16 (RTL8720DN). It is the successor to the original ESP32-BlueJammer and features a redesigned architecture, a browser-based interface, a 128×64 OLED display, and UART communication between the two boards.
 
 The project was designed and developed end to end, covering embedded software, electronics, custom PCB design, hardware assembly, and a web-based user interface.
-🧩 System Architecture
+🧩 Architecture
 
-The platform uses two boards, each assigned a dedicated role.
-Board	Main role
-ESP32-WROOM-32U	Main embedded controller, display, and hardware status management
-Ai-Thinker BW16 (RTL8720DN)	Wireless access point, web interface, and UART communication management
+BlueJammer-V2 is organized around two controller boards with separate responsibilities.
+Board	Role
+ESP32-WROOM-32U	Embedded controller, local display, physical user input, and hardware-status monitoring
+Ai-Thinker BW16 (RTL8720DN)	Wireless access point, browser dashboard, and communication coordinator
+Hardware Architecture
 
-The boards communicate through a bidirectional UART link. The communication layer includes heartbeat monitoring, command acknowledgement, and link-status detection.
-✨ Main Features
+The following diagram shows the high-level relationship between the main system components.
+
+The boards exchange status and control information over a bidirectional UART connection. The communication layer includes heartbeat monitoring, command acknowledgement, and link-status reporting.
+✨ Features
 1. Embedded Controller — ESP32
 
-    Dedicated hardware-control architecture.
-    OLED status display.
+    Dedicated embedded-control architecture.
+    Local OLED status display.
     Physical button and LED feedback.
-    Independent software tasks for system functions.
-    Hardware-module connection monitoring.
+    Separate software tasks for interface, communication, and display responsibilities.
+    Peripheral connection and system-status monitoring.
 
 2. Web Interface — BW16
 
-    Browser-based control and configuration dashboard.
+    Browser-based dashboard.
     Live system-status updates.
-    Hardware-module status indicators.
-    Serial-monitor view for diagnostic output.
+    Hardware-status indicators.
+    Serial diagnostic monitor.
     Command-history log.
     Wireless access-point configuration panel.
     OLED configuration panel.
     Startup preferences.
     UART connection-error notification.
     Automatic access-point timeout.
-    Safety notification for wireless configuration changes.
+    Safety notifications for wireless configuration changes.
 
 3. OLED Display
 
@@ -51,29 +54,29 @@ Display: SSD1306, 128×64, I²C
 
     Boot screen.
     Live system-status indicators.
-    Current operating-state screen.
+    Current system-state screen.
     Settings status.
     Connection-timeout countdown.
     Adjustable brightness.
     Configurable screen timeout and fade effect.
     Wake-up through the physical button.
 
-4. LED Status Feedback
+4. BW16 LED Feedback
 
-The BW16 onboard RGB LED provides visual feedback about the device state.
+The onboard RGB LED provides visual feedback about the system state.
 LED indication	Meaning
 Slow blue breathing	Waiting for a web connection
-Solid mode colour	An operating state is selected
+Solid status colour	System state indicator
 Red breathing	Idle
 Cyan breathing	Settings panel is open
 Cyan strobe	Browser connected
 Green/orange/red blinking	Access-point shutdown countdown
 Rapid red and blue flashing	Access point shutting down
-Warning pattern	ESP32 UART connection unavailable
-Three green flashes	UART connection restored
+Warning pattern	ESP32 communication link unavailable
+Three green flashes	ESP32 link restored
 5. UART Communication
 
-Both boards use a bidirectional heartbeat mechanism to monitor the connection. The system detects communication failures and reports them through the web interface and LED indicators. The connection status is monitored continuously, and recovery is detected when communication is restored.
+Both boards use a bidirectional heartbeat mechanism to monitor the connection. Communication failures are reported through the web interface and LED indicators. The connection is monitored continuously, and recovery is detected when communication is restored.
 🧰 Hardware Requirements
 Core Components
 Component	Quantity	Notes
@@ -88,66 +91,17 @@ Item	Description
 Shared supply	Both boards share 3.3V and GND
 BW16 power	The BW16 can be powered directly from the ESP32's 3V3 rail
 Power stability	NRF24L01 modules are sensitive to power noise; the 10µF capacitor on each module is not optional
-🔌 Wiring
-ESP32 Pin Assignments
-NRF1 — HSPI
-NRF24 Pin	ESP32 GPIO
-CE	16
-CSN	15
-SCK	14
-MOSI	13
-MISO	12
-VCC	3.3V
-GND	GND
-NRF2 — VSPI
-NRF24 Pin	ESP32 GPIO
-CE	22
-CSN	21
-SCK	18
-MOSI	23
-MISO	19
-VCC	3.3V
-GND	GND
-NRF3 — HSPI Shared
+🔌 Hardware Interfaces
 
-Shares SCK, MOSI, and MISO with NRF1; uses separate CE and CSN pins.
-NRF24 Pin	ESP32 GPIO
-CE	32
-CSN	17
-SCK	14
-MOSI	13
-MISO	12
-VCC	3.3V
-GND	GND
-NRF4 — VSPI Shared
+The system uses several standard interfaces to connect its controller boards and peripherals.
+Interface	Connected components	Purpose
+UART	ESP32 ↔ BW16	Inter-board status and command communication
+SPI	ESP32 ↔ RF research modules	Peripheral data interface
+I²C	ESP32 ↔ OLED display	Display data and configuration
+GPIO	ESP32 ↔ Button and status LED	Local input and status indication
+Power	Main boards and peripherals	Regulated power distribution and common ground
 
-Shares SCK, MOSI, and MISO with NRF2; uses separate CE and CSN pins.
-NRF24 Pin	ESP32 GPIO
-CE	25
-CSN	2
-SCK	18
-MOSI	23
-MISO	19
-VCC	3.3V
-GND	GND
-OLED — I²C
-OLED Pin	ESP32 GPIO
-SDA	4
-SCL	5
-VCC	3.3V
-GND	GND
-User Interface
-Component	ESP32 GPIO
-Button	GPIO0 → GND
-LED	GPIO27
-UART to BW16
-Signal	ESP32 GPIO	BW16 Pin
-RX	GPIO26	PB1 (TX)
-TX	GPIO33	PB2 (RX)
-GND	GND	GND
-3V3	3V3	3V3
-
-    UART note: TX and RX are crossed between the boards: ESP32 TX connects to BW16 RX, and ESP32 RX connects to BW16 TX.
+    Integration note: Refer to the board manufacturers' documentation and the project's approved schematic for electrical ratings, connector definitions, and safe hardware integration. Verify voltage compatibility and power requirements before connecting modules.
 
 💻 Firmware and Software
 
@@ -192,7 +146,6 @@ Serial output stops after wireless startup	Review the board SDK documentation an
 <table> <tr> <th width="33%">Assembled Device</th> <th width="33%">Custom PCB</th> <th width="33%">Project Overview</th> </tr> <tr> <td align="center" valign="top"> <img src="assets/bluejammer-device.jpg" alt="Assembled BlueJammer device" width="100%"> </td> <td align="center" valign="top"> <img src="assets/bluejammer-pcb.jpg" alt="Custom BlueJammer PCB" width="100%"> </td> <td align="center" valign="top"> <img src="assets/bluejammer-hero.png" alt="BlueJammer project visual" width="100%"> </td> </tr> </table>
 
 A one-page project brochure is available at bluejammer-brochure.pdf.
-
 📜 License and Notice
 
 See LICENSE.
