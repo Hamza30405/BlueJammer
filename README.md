@@ -142,6 +142,140 @@ A hardware module is not detected	Check its physical connection, power supply, a
 BW16 UART connection is unavailable	Check the UART wiring, shared ground, and board configuration.
 Web interface does not load	Confirm that the client is connected to the device’s access point and that the access point is active.
 Serial output stops after wireless startup	Review the board SDK documentation and restart the serial monitor if necessary.
+
+## Hardware Requirements
+
+### Core Components
+
+| Component | Quantity | Notes |
+|---|---|---|
+| ESP32-WROOM-32 | 1 | Any module that covers the required pinout |
+| Ai-Thinker BW16 | 1 | RTL8720DN, 5GHz capable |
+| NRF24L01+ modules | 1-4 | With 10µF capacitor on each VCC/GND |
+| SSD1306 OLED 128x64 | 1 | I2C, address 0x3C (or 0x3D, configurable) |
+| LED | 1 | External, connected to GPIO27 |
+| Decoupling capacitors | 1-4 | 10µF electrolytic, one per NRF module |
+
+### Power
+- Both boards share **3.3V and GND**
+- The BW16 can be powered directly from the ESP32's 3V3 rail
+- NRF24L01 modules are **very sensitive to power noise** - the 10µF capacitor on each module is not optional
+
+---
+
+## Wiring
+
+### ESP32 Pin Assignments
+
+#### NRF1 - HSPI
+| NRF24 Pin | ESP32 GPIO |
+|---|---|
+| CE | 16 |
+| CSN | 15 |
+| SCK | 14 |
+| MOSI | 13 |
+| MISO | 12 |
+| VCC | 3.3V |
+| GND | GND |
+
+#### NRF2 - VSPI
+| NRF24 Pin | ESP32 GPIO |
+|---|---|
+| CE | 22 |
+| CSN | 21 |
+| SCK | 18 |
+| MOSI | 23 |
+| MISO | 19 |
+| VCC | 3.3V |
+| GND | GND |
+
+#### NRF3 - HSPI shared (same SCK/MOSI/MISO as NRF1, unique CE/CSN)
+| NRF24 Pin | ESP32 GPIO |
+|---|---|
+| CE | 32 |
+| CSN | 17 |
+| SCK | 14 |
+| MOSI | 13 |
+| MISO | 12 |
+| VCC | 3.3V |
+| GND | GND |
+
+#### NRF4 - VSPI shared (same SCK/MOSI/MISO as NRF2, unique CE/CSN)
+| NRF24 Pin | ESP32 GPIO |
+|---|---|
+| CE | 25 |
+| CSN | 2 |
+| SCK | 18 |
+| MOSI | 23 |
+| MISO | 19 |
+| VCC | 3.3V |
+| GND | GND |
+
+#### OLED (I2C)
+| OLED Pin | ESP32 GPIO |
+|---|---|
+| SDA | 4 |
+| SCL | 5 |
+| VCC | 3.3V |
+| GND | GND |
+
+#### UI
+| Component | ESP32 GPIO |
+|---|---|
+| Button | GPIO0 → GND |
+| LED | GPIO27 |
+
+#### UART to BW16
+| Signal | ESP32 GPIO | BW16 Pin |
+|---|---|---|
+| RX | GPIO26 | PB1 (TX) |
+| TX | GPIO33 | PB2 (RX) |
+| GND | GND | GND |
+| 3V3 | 3V3 | 3V3 |
+
+> **Note:** Cross the TX/RX lines. ESP32 TX → BW16 RX and ESP32 RX → BW16 TX.
+
+---
+
+## Flashing
+
+Pre-compiled firmware is included in the `Firmware-Flasher_USE_THIS` folder. A ready-to-run batch flasher is included for Windows.
+
+### What you need
+All files must be in the **same folder**:
+
+**ESP32:**
+- `BlueJammer-V2.ino.bin`
+- `BlueJammer-V2.ino.bootloader.bin`
+- `BlueJammer-V2.ino.partitions.bin`
+- `esptool.exe`
+
+**BW16:**
+- `km0_boot_all.bin`
+- `km4_boot_all.bin`
+- `km0_km4_image2.bin`
+- `amebatool.exe`
+- `imgtool_flashloader_amebad.bin`
+
+### Flashing ESP32
+1. Connect ESP32 via USB
+2. Run `BlueJammer-V2-Flasher_RUN_THIS.bat`
+3. Select your COM port
+4. Choose `1` for ESP32
+5. The flasher handles everything automatically
+
+### Flashing BW16
+1. Put BW16 into **download mode:**
+   - Hold the **BURN** button
+   - Press and release **RST**
+   - Release **BURN**
+2. Run `BlueJammer-V2-Flasher_RUN_THIS.bat`
+3. Select your COM port
+4. Choose `2` for BW16
+5. Press any key when ready
+
+---
+
 🖼️ Gallery
 <table> <tr> <th width="33%">Assembled Device</th> <th width="33%">Custom PCB</th> <th width="33%">Project Overview</th> </tr> <tr> <td align="center" valign="top"> <img src="assets/bluejammer-device.jpg" alt="Assembled BlueJammer device" width="100%"> </td> <td align="center" valign="top"> <img src="assets/bluejammer-pcb.jpg" alt="Custom BlueJammer PCB" width="100%"> </td> <td align="center" valign="top"> <img src="assets/bluejammer-hero.png" alt="BlueJammer project visual" width="100%"> </td> </tr> </table>
 
