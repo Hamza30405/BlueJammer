@@ -130,10 +130,7 @@ BW16 UART connection is unavailable	Check the UART wiring, shared ground, and bo
 Web interface does not load	Confirm that the client is connected to the device’s access point and that the access point is active.
 Serial output stops after wireless startup	Review the board SDK documentation and restart the serial monitor if necessary.
 🖼️ Gallery
-<div align="center">
-Assembled Device	Custom PCB
-<img src="assets/bluejammer-device.jpg" width="340" alt="Assembled device">	<img src="assets/bluejammer-pcb.jpg" width="340" alt="Custom PCB">
-</div><div align="center"><img src="assets/bluejammer-hero.png" alt="BlueJammer key visual" width="460"></div>
+<table> <tr> <th width="33%">Assembled Device</th> <th width="33%">Custom PCB</th> <th width="33%">Project Overview</th> </tr> <tr> <td align="center" valign="top"> <img src="assets/bluejammer-device.jpg" alt="Assembled BlueJammer device" width="100%"> </td> <td align="center" valign="top"> <img src="assets/bluejammer-pcb.jpg" alt="Custom BlueJammer PCB" width="100%"> </td> <td align="center" valign="top"> <img src="assets/bluejammer-hero.png" alt="BlueJammer project visual" width="100%"> </td> </tr> </table>
 
 A one-page project brochure is available at bluejammer-brochure.pdf.
 👥 Team
@@ -152,3 +149,6 @@ Special thanks to Eng. Abdelrahman Amr and Eng. Ahmed Gamal Abdelaziz for their 
 See LICENSE.
 
 This repository documents a completed academic project and is shared as a portfolio and project showcase. It is provided for educational purposes only.
+Your file library is full. New files won't be saved to your library, but you can still use them in this chat. To store new files for later, free up space or upgrade your storage.
+
+
