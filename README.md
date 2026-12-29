@@ -1,5 +1,5 @@
 
-::: {align="center"} # 🛰️ BlueJammer ### Dual-Board RF Research Platform *An embedded-systems and wireless-communication graduation project* `<img src="assets/bluejammer-3d.png" alt="BlueJammer 3D layout" width="620">`{=html} :::
+::: {align="center"} # 🛰️ BlueJammer <div align="center"> ### Dual-Board RF Research Platform ![Project Type](https://img.shields.io/badge/Project-Academic%20Research-blue) ![Platform](https://img.shields.io/badge/Platform-ESP32%20%7C%20BW16-orange) ![Status](https://img.shields.io/badge/Status-Completed-success) ![Purpose](https://img.shields.io/badge/Purpose-Educational%20Only-red) *An embedded-systems and wireless-communication graduation project* </div> *An embedded-systems and wireless-communication graduation project* `<img src="assets/bluejammer-3d.png" alt="BlueJammer 3D layout" width="620">`{=html} :::
 
     !WARNING!WARNING Educational and research use only. BlueJammer was
     developed as a supervised academic project to study embedded systems
