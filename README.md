@@ -54,6 +54,10 @@ The platform pairs an **ESP32** as the main controller with an **AI-Thinker BW16
 
 </div>
 
+<div align="center">
+<img src="assets/bluejammer-hero.png" alt="BlueJammer key visual" width="460">
+</div>
+
 A one-page project brochure is included at [`assets/bluejammer-brochure.pdf`](assets/bluejammer-brochure.pdf).
 
 ## 👥 Team
